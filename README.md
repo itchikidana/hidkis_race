@@ -1,29 +1,41 @@
-# המירוץ של חידקי
+# חידקי
 
-A running-and-jumping game in Hebrew starring **חידקי**, a good bacterium.
-Hidki runs through the body, jumps over junk food and pills, and catches viruses along the way.
+Two games in Hebrew starring **חידקי**, a good bacterium, played in the browser.
+The opening screen (`index.html`) lets you choose between **המירוץ של חידקי** (the race) and **המסע של חידקי** (the journey).
 
-## How to play
+Hidki looks the same in both games. He is drawn in code from the family's sketch (`assets/hidki-drawing.webp`): a small round green body with six bulb-tipped lobes, a dark-ink outline, dot eyes and a half-circle smile. All six lobes spin together as he moves, so he rolls along like a star, while his face stays still. His drawing lives in `js/hidki.js`, shared by both games.
 
-- **Jump:** Space, the up arrow, or a tap on the screen
-- **Higher jump:** keep the key or finger pressed
-- **Double jump:** press again while in the air
-- **P / Esc:** pause · **M:** mute
+## המירוץ של חידקי (`race.html`)
 
-## What's in the game
+An endless runner. Hidki runs by himself; the player only jumps.
 
-- **Hidki** is drawn in code from the family's sketch (`assets/hidki-drawing.webp`): a small round body with six bulb-tipped lobes and a dark-ink outline. All six lobes spin together as he runs, so he rolls along like a star, bobbing so the lowest lobe always touches the ground. He spins faster in the air and squashes and stretches on jumps. His dot eyes and V smile always stay the same.
-- **Obstacles:** sugar cubes (stacks of 1–3, sometimes two wide), lollipops, soda cans, donuts and antibiotic capsules
-- **Viruses** (smiling, friendly-looking) come in lines, arcs and singles, and sometimes sit above an obstacle as a reward for jumping. Each one is worth 10 points. Catching several in a row raises the pitch of the sound. Golden viruses are worth 50.
-- **Yogurt** (probiotic) gives a bubble shield that knocks away the next obstacle
-- **Peanut with a rocket** makes Hidki fly for 7 seconds. Hold the key or finger to climb and let go to glide down, with a fuel bar above him. While he flies, the world speeds up, obstacles bounce off him, and viruses come in wavy trails across the sky. When the fuel runs out he floats down with one air jump left, and the ground ahead is clear. 
-- **Magic cape** turns the world into outer space for 10 seconds: a starry sky with a ringed planet, purple hills and a cratered moon floor. Hidki wears a flowing purple cape with stars and holds a magic wand. Jumps are floaty (moon gravity), the wand shoots a beam that turns obstacles ahead into stars, and nearby viruses are pulled toward him. The world fades back when the magic ends.
-- Prizes come in a fixed order: rocket peanut, magic cape, yogurt, then again.
-- **The viruses smile.** They have happy eyes, pink cheeks and an open smile.
-- **3 hearts.** After a hit Hidki blinks and can't be hurt for a moment.
-- **Zones** change every 500 m (הקיבה → המעי הדק → המעי הגס → מסלול הכוכבים), and the colours fade from one zone to the next
-- Speed increases gradually. Score = meters + 10 × viruses. The best score is saved in the browser.
-- Sounds are synthesised in the browser, so there are no audio files
+- **Jump:** Space, the up arrow, or a tap on the screen. Hold for a higher jump; press again in the air for a double jump.
+- **Obstacles:** sugar cubes, lollipops, soda cans, donuts and antibiotic capsules.
+- **Viruses** (smiling) come in lines, arcs and singles. Each is worth 10 points; golden ones are worth 50.
+- **Prizes** come in a fixed order, then repeat:
+  - **Peanut with a rocket:** 7 seconds of flight. Hold to climb, let go to glide. Obstacles bounce off him and viruses fill the sky.
+  - **Magic cape:** 10 seconds in outer space. He wears a cape and holds a wand. Jumps are floaty, the wand turns obstacles into stars, and nearby viruses are pulled in.
+  - **Yogurt:** a bubble shield that knocks away the next obstacle.
+- **3 hearts**; the game speeds up gradually; areas change every 500 m; the best score is saved in the browser.
+
+## המסע של חידקי (`journey.html`)
+
+A side-scrolling platformer in 5 stages, each about 2–3 minutes long and ending with a boss.
+
+- **Controls:** left/right arrows to walk (Hidki can walk back to the left edge of the screen), up arrow to jump (hold for higher), **Space** to throw a protein net. On phones, on-screen buttons appear.
+- **Energy** drains all the time and refills when Hidki eats viruses. If it runs out, he is out.
+- **Hazards:** water pits and spikes to jump over, and bacteria coming at him. The bacteria are rods that crawl, ball clusters that hop, corkscrews that fly, and slime spitters that take two nets. One protein net stops most of them.
+- **Platforms:** floating membrane pads, and red blood cells that slide across water or bob up and down. Hidki rides along on them.
+- **Checkpoints:** flags at a third and two-thirds of each stage and right before the boss. After falling, Hidki restarts at the last flag.
+- **3 strikes** and the game is over (lives carry over between stages).
+- **Stages and bosses:**
+  1. הפה: סטרפטו הרגזן, a wiggling chain of balls
+  2. הקיבה: הליקו החומצי, a flying corkscrew
+  3. המעי הדק: סלמונלה המהירה, a fast rod covered in flagella
+  4. זרם הדם: סטפי הענק, a giant ball cluster (lots of blood-cell platforms in this stage)
+  5. המעי הגס: המלך קלוסטרי, a big rod with a crown
+- Bosses walk, jump and spit slime. Nets can knock slime out of the air. Viruses fall from above during boss fights so energy doesn't run out.
+- Each stage is generated from a fixed seed, so it is the same every time it is played. Score = viruses × 10 + bacteria × 50 + boss × 1000; the best score is saved in the browser.
 
 ## Running it
 
@@ -31,9 +43,9 @@ Open `index.html` in a browser. No build step and no dependencies (fonts load fr
 
 ## Files
 
-- `index.html`: the stage, HUD and menus
-- `css/style.css`: the page and menu styles
-- `js/game.js`: the whole game (physics, spawning, drawing, sound)
+- `index.html`: the opening menu
+- `race.html`, `js/race.js`: the race
+- `journey.html`, `js/journey.js`: the journey (stage list and tuning values are at the top of the file)
+- `js/hidki.js`: Hidki's shape and face (lobe directions and lengths are in `LOBE_DIRS` and `LOBE_LENS`)
+- `css/style.css`: styles for all three pages
 - `assets/hidki-drawing.webp`: the original drawing of Hidki
-
-Hidki's shape is defined in `hidkiLobes()` in `js/game.js` (lobe directions and lengths are in `LOBE_DIRS` and `LOBE_LENS`). His face is drawn in `drawFace()`.

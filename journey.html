@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>המסע של חידקי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Varela+Round&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="stage journey" id="stage">
+  <canvas id="game" aria-label="המסע של חידקי"></canvas>
+
+  <div class="hud" id="hud" hidden>
+    <div class="hud-stats">
+      <div class="hearts" id="hearts" aria-label="פסילות"></div>
+      <div class="energy" aria-label="אנרגיה">
+        <span class="energy-label">אנרגיה</span>
+        <span class="energy-track"><span class="energy-fill" id="energyFill"></span></span>
+      </div>
+      <div class="chip chip-virus"><span class="virus-dot" aria-hidden="true"></span><span class="chip-num" id="score">0</span></div>
+    </div>
+    <div class="hud-mid">
+      <span class="stage-name" id="stageName">שלב 1</span>
+      <span class="progress-track"><span class="progress-fill" id="progressFill"></span></span>
+    </div>
+    <div class="hud-buttons">
+      <a class="icon-btn" href="index.html" aria-label="לתפריט">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 11.5h2.5V20h5v-5h3v5h5v-8.5H21z"/></svg>
+      </a>
+      <button class="icon-btn" id="pauseBtn" type="button" aria-label="הפסקה">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button class="icon-btn" id="muteBtn" type="button" aria-label="השתקה">
+        <svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="touch" id="touch" hidden>
+    <div class="touch-group">
+      <button class="touch-btn" data-key="left" type="button" aria-label="שמאלה">◀</button>
+      <button class="touch-btn" data-key="right" type="button" aria-label="ימינה">▶</button>
+    </div>
+    <div class="touch-group">
+      <button class="touch-btn touch-net" data-key="shoot" type="button">רשת</button>
+      <button class="touch-btn touch-jump" data-key="jump" type="button">קפיצה</button>
+    </div>
+  </div>
+
+  <section class="panel" id="titleScreen">
+    <p class="eyebrow">5 שלבים · בוס בסוף כל שלב</p>
+    <h1>המסע של חידקי</h1>
+    <p class="lead">חידקי יוצא למסע בגוף. אוכלים וירוסים כדי לשמור על האנרגיה, קופצים מעל מים וקוצים, ועוצרים בקטריות עם רשת חלבונים.</p>
+    <ul class="keys">
+      <li><b>הליכה</b> חצים ימינה ושמאלה</li>
+      <li><b>קפיצה</b> חץ למעלה (להחזיק = גבוה יותר)</li>
+      <li><b>רשת חלבונים</b> מקש רווח</li>
+      <li><b>אנרגיה</b> יורדת כל הזמן. וירוסים ממלאים</li>
+      <li><b>כדוריות דם</b> עולים עליהן כדי לעבור מים</li>
+      <li><b>3 פסילות</b> ונגמר המשחק</li>
+    </ul>
+    <div class="btn-row">
+      <button class="btn" id="startBtn" type="button">יוצאים למסע!</button>
+      <a class="btn btn-ghost" href="index.html">לתפריט</a>
+    </div>
+    <p class="best" id="bestTitle"></p>
+  </section>
+
+  <section class="panel" id="clearScreen" hidden>
+    <p class="eyebrow" id="clearEyebrow">שלב 1 הושלם</p>
+    <h2 id="clearTitle">ניצחת את הבוס!</h2>
+    <dl class="stats">
+      <div><dt>וירוסים</dt><dd id="cViruses">0</dd></div>
+      <div><dt>בקטריות</dt><dd id="cEnemies">0</dd></div>
+      <div class="total"><dt>ניקוד</dt><dd id="cScore">0</dd></div>
+    </dl>
+    <div class="btn-row">
+      <button class="btn" id="nextBtn" type="button">לשלב הבא</button>
+    </div>
+  </section>
+
+  <section class="panel" id="overScreen" hidden>
+    <p class="eyebrow" id="overEyebrow">סוף המשחק</p>
+    <h2 id="overTitle">נגמרו הפסילות</h2>
+    <dl class="stats">
+      <div><dt>הגעת לשלב</dt><dd id="oStage">1</dd></div>
+      <div><dt>בוסים</dt><dd id="oBosses">0</dd></div>
+      <div class="total"><dt>ניקוד</dt><dd id="oScore">0</dd></div>
+    </dl>
+    <p class="best" id="bestOver"></p>
+    <div class="btn-row">
+      <button class="btn" id="againBtn" type="button">מסע חדש</button>
+      <a class="btn btn-ghost" href="index.html">לתפריט</a>
+    </div>
+  </section>
+
+  <section class="panel panel-small" id="pauseScreen" hidden>
+    <h2>הפסקה</h2>
+    <button class="btn" id="resumeBtn" type="button">ממשיכים</button>
+  </section>
+</main>
+<p class="foot">חצים = הליכה וקפיצה · רווח = רשת חלבונים · P = הפסקה<span class="rotate-hint"> · כדאי לסובב את הטלפון לרוחב</span></p>
+<script src="js/hidki.js"></script>
+<script src="js/journey.js"></script>
+</body>
+</html>
