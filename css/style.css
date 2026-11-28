@@ -130,7 +130,7 @@ canvas {
   width: min(46%, 470px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
   gap: clamp(6px, 2cqh, 14px);
   padding: clamp(14px, 4cqh, 32px) clamp(16px, 3cqw, 34px);
   border-radius: 26px;
@@ -227,6 +227,26 @@ a.icon-btn { text-decoration: none; }
 .foot { margin: 0; font-size: 13px; color: rgba(255, 250, 240, 0.65); text-align: center; }
 .rotate-hint { display: none; }
 @media (orientation: portrait) and (max-width: 700px) { .rotate-hint { display: inline; } }
+
+/* ---------- Character picker (race title screen) ---------- */
+.panel-title { gap: clamp(5px, 1.6cqh, 12px); }
+.panel-title h1 { font-size: clamp(26px, 8.5cqh, 56px); }
+.char-pick { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+.char-label { font-family: var(--display); font-weight: 600; font-size: clamp(13px, 3.2cqh, 17px); color: var(--ink); }
+.char-card {
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  padding: 4px 12px 6px;
+  border: 0; border-radius: 18px;
+  background: rgba(23, 48, 46, 0.06);
+  box-shadow: inset 0 0 0 3px transparent;
+  color: var(--ink-soft);
+  font-family: var(--display); font-weight: 700; font-size: clamp(13px, 3.4cqh, 18px);
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.char-card canvas { position: static; display: block; width: clamp(48px, 13cqh, 76px); height: clamp(48px, 13cqh, 76px); }
+.char-card[aria-checked="true"] { background: rgba(63, 185, 80, 0.16); box-shadow: inset 0 0 0 3px var(--leaf); color: var(--ink); }
+.char-card:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 
 /* ---------- Game menu (index.html) ---------- */
 body.menu-page { overflow: auto; justify-content: flex-start; padding-block: 24px; }

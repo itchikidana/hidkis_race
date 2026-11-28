@@ -130,6 +130,55 @@
   function syncMute() { ui.muteBtn.classList.toggle('muted', muted); ui.muteBtn.setAttribute('aria-label', muted ? 'הפעלת צלילים' : 'השתקה'); }
   syncMute();
 
+  // ---------- Character ----------
+  const CHARACTERS = ['hidki', 'yotzor'];
+  let character = store.get('hidki.character', 'hidki');
+  if (!CHARACTERS.includes(character)) character = 'hidki';
+  const charCards = Array.from(document.querySelectorAll('.char-card'));
+  const previewDpr = Math.min(window.devicePixelRatio || 1, 2);
+  for (const c of charCards) { const cv = c.querySelector('canvas'); cv.width = 96 * previewDpr; cv.height = 96 * previewDpr; }
+  function syncCharacter() {
+    for (const c of charCards) {
+      const on = c.dataset.char === character;
+      c.setAttribute('aria-checked', on ? 'true' : 'false');
+      c.tabIndex = on ? 0 : -1;
+    }
+  }
+  function chooseCharacter(name, focus) {
+    character = name;
+    store.set('hidki.character', name);
+    syncCharacter();
+    tone(name === 'yotzor' ? 660 : 880, 0.1, 'triangle', 0.08);
+    if (focus) charCards.find((c) => c.dataset.char === name).focus();
+  }
+  for (const c of charCards) {
+    c.addEventListener('click', () => chooseCharacter(c.dataset.char));
+    c.addEventListener('keydown', (e) => {
+      if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'ArrowDown') {
+        e.preventDefault();
+        const i = CHARACTERS.indexOf(character);
+        chooseCharacter(CHARACTERS[(i + 1) % CHARACTERS.length], true);
+      }
+    });
+  }
+  syncCharacter();
+  function drawPreviews(t) {
+    for (const c of charCards) {
+      const pc = c.querySelector('canvas').getContext('2d');
+      pc.setTransform(1, 0, 0, 1, 0, 0);
+      pc.clearRect(0, 0, 96 * previewDpr, 96 * previewDpr);
+      const on = c.dataset.char === character;
+      const phase = on ? t * 4.5 : 0;
+      if (c.dataset.char === 'yotzor') {
+        pc.setTransform(previewDpr * 0.5, 0, 0, previewDpr * 0.5, 48 * previewDpr, 62 * previewDpr);
+        YotzorArt.draw(pc, phase, t);
+      } else {
+        pc.setTransform(previewDpr * 0.72, 0, 0, previewDpr * 0.72, 48 * previewDpr, 48 * previewDpr);
+        HidkiArt.draw(pc, phase, 1);
+      }
+    }
+  }
+
   // ---------- State ----------
   let state = 'title';      // title | play | paused | over
   let best = store.get('hidki.best', 0);
@@ -195,6 +244,13 @@
 
   ui.startBtn.addEventListener('click', start);
   ui.againBtn.addEventListener('click', start);
+  document.getElementById('changeCharBtn').addEventListener('click', () => {
+    reset();
+    state = 'title';
+    ui.over.hidden = true; ui.hud.hidden = true; ui.title.hidden = false;
+    showBestOnTitle();
+    (charCards.find((c) => c.dataset.char === character) || ui.startBtn).focus();
+  });
   ui.resumeBtn.addEventListener('click', togglePause);
   ui.pauseBtn.addEventListener('click', togglePause);
   ui.muteBtn.addEventListener('click', toggleMute);
@@ -348,7 +404,8 @@
       h.vy += (h.holding ? -2300 : 900) * dt;
       h.vy = clamp(h.vy, -460, 380);
       h.y += h.vy * dt;
-      if (h.y < FLY_TOP) { h.y = FLY_TOP; h.vy = Math.max(0, h.vy); }
+      const flyTop = FLY_TOP + (character === 'yotzor' ? 60 : 0); // יוצור is taller
+      if (h.y < flyTop) { h.y = flyTop; h.vy = Math.max(0, h.vy); }
       h.onGround = h.y >= REST_Y;
       if (h.onGround) { h.y = REST_Y; h.vy = Math.min(0, h.vy); }
       h.boost += (FLY_BOOST - h.boost) * Math.min(1, dt * 3);
@@ -364,7 +421,8 @@
     } else if (!h.onGround) {
       h.vy += GRAV * (h.magic > 0 ? MOON_GRAV : 1) * dt * (h.vy > 0 ? 1.15 : 1);
       h.y += h.vy * dt;
-      if (h.y < 70) { h.y = 70; h.vy = Math.max(h.vy, 0); }
+      const ceil = character === 'yotzor' ? 130 : 70;
+      if (h.y < ceil) { h.y = ceil; h.vy = Math.max(h.vy, 0); }
       if (h.y >= REST_Y) {
         h.y = REST_Y;
         if (h.vy > 300) { h.sx = 1.18; h.sy = 0.84; burst(HX, GROUND - 2, 7, ['#ffffff', '#fff3d6'], 150, 0.35, 3.5); }
@@ -597,9 +655,11 @@
 
   function drawHidki() {
     const h = hero;
-    const lobes = hidkiLobes(h.limb);
-    // keep the lowest lobe on the ground while rolling (the body bobs a little)
-    const x = HX, y = h.y + (FOOT_OFFSET - lobesBottom(lobes)), t = h.t;
+    const isY = character === 'yotzor';
+    const lobes = isY ? null : hidkiLobes(h.limb);
+    // keep the lowest lobe (or foot) on the ground while running (the body bobs a little)
+    const bot = isY ? YotzorArt.bottom(h.limb) : lobesBottom(lobes);
+    const x = HX, y = h.y + (FOOT_OFFSET - bot), t = h.t;
     // ground shadow
     const lift = clamp((REST_Y - y) / 220, 0, 1);
     ctx.fillStyle = 'rgba(23,48,46,0.18)';
@@ -619,22 +679,25 @@
     ctx.translate(x, y);
     if (h.invuln > 0 && Math.floor(h.invuln * 14) % 2 === 0) ctx.globalAlpha = 0.4;
 
-    // squash & stretch the silhouette around the feet; the face is drawn afterwards, unscaled
-    ctx.save();
-    ctx.translate(0, FOOT_OFFSET);
-    ctx.scale(h.sx, h.sy);
-    ctx.translate(0, -FOOT_OFFSET);
-    HidkiArt.body(ctx, lobes);
-    ctx.restore();
-
-    drawFace();
+    if (isY) {
+      YotzorArt.draw(ctx, h.limb, t, h.sx, h.sy);
+    } else {
+      // squash & stretch the silhouette around the feet; the face is drawn afterwards, unscaled
+      ctx.save();
+      ctx.translate(0, FOOT_OFFSET);
+      ctx.scale(h.sx, h.sy);
+      ctx.translate(0, -FOOT_OFFSET);
+      HidkiArt.body(ctx, lobes);
+      ctx.restore();
+      drawFace();
+    }
     ctx.restore();
     if (h.magic > 0) drawWand(x, y, t, h.magic);
 
     // rocket fuel gauge above Hidki
     if (h.fly > 0) {
       const fw = 64, frac = h.fly / FLY_TIME;
-      const gy = y - 78;
+      const gy = y - (isY ? 134 : 78);
       rr(x - fw / 2 - 3, gy - 3, fw + 6, 13, 6.5); ctx.fillStyle = 'rgba(31,42,92,0.75)'; ctx.fill();
       rr(x - fw / 2, gy, Math.max(7, fw * frac), 7, 3.5); ctx.fillStyle = frac < 0.25 ? '#ff5d73' : '#ffc531'; ctx.fill();
     }
@@ -644,8 +707,8 @@
       const blink = h.shield < 1.5 && Math.floor(h.shield * 8) % 2 === 0;
       if (!blink) {
         ctx.save();
-        ctx.translate(x, y + 4);
-        const r = 64 + Math.sin(t * 6) * 2;
+        ctx.translate(x, y + (isY ? -28 : 4));
+        const r = (isY ? 88 : 64) + Math.sin(t * 6) * 2;
         const sg = ctx.createRadialGradient(-14, -18, 6, 0, 0, r);
         sg.addColorStop(0, 'rgba(255,255,255,0.15)'); sg.addColorStop(0.8, 'rgba(160,220,255,0.18)'); sg.addColorStop(1, 'rgba(120,200,255,0.45)');
         ctx.fillStyle = sg;
@@ -1021,6 +1084,7 @@
     last = now;
     update(dt);
     render();
+    if (!ui.title.hidden) drawPreviews(now / 1000);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
