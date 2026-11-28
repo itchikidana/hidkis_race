@@ -1,4 +1,4 @@
-/* יוצור בחלל — Yotzor flies through space, shoots red plasma up at evil aliens,
+/* חיייזר בחלל — Yotzor flies through space, shoots red plasma up at evil aliens,
    dodges them and their shots, and eats chicken to keep his strength up.
    World units: 540 tall, width follows the screen. Waves get harder every 30 seconds,
    and every fifth wave is the alien mothership. */
@@ -142,7 +142,7 @@
     state = 'over';
     const isRecord = score > best;
     if (isRecord) { best = score; store.set('yotzor.space.best', best); }
-    ui.overTitle.textContent = wave >= 5 ? 'טיסה מצוינת, יוצור!' : 'החייזרים ניצחו הפעם';
+    ui.overTitle.textContent = wave >= 5 ? 'טיסה מצוינת, חיייזר!' : 'החייזרים ניצחו הפעם';
     ui.oWave.textContent = wave;
     ui.oAliens.textContent = aliensKilled;
     ui.oScore.textContent = score;

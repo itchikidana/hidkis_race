@@ -1,7 +1,7 @@
 # חידקי
 
-Three games in Hebrew starring **חידקי**, a good bacterium, and **יוצור**, a one-eyed creature, played in the browser.
-The opening screen (`index.html`) lets you choose between **המירוץ של חידקי** (the race), **המסע של חידקי** (the journey) and **יוצור בחלל** (Yotzor in space).
+Three games in Hebrew starring **חידקי**, a good bacterium, and **חיייזר**, a one-eyed creature (in the code and file names he is still called `yotzor`), played in the browser.
+The opening screen (`index.html`) lets you choose between **המירוץ של חידקי** (the race), **המסע של חידקי** (the journey) and **חיייזר בחלל** (Hiyyizer in space).
 
 Hidki looks the same in both games. He is drawn in code from the family's sketch (`assets/hidki-drawing.webp`): a small round green body with six bulb-tipped lobes, a dark-ink outline, dot eyes and a half-circle smile. All six lobes spin together as he moves, so he rolls along like a star, while his face stays still. His drawing lives in `js/hidki.js`, shared by both games.
 
@@ -9,8 +9,8 @@ Hidki looks the same in both games. He is drawn in code from the family's sketch
 
 An endless runner. The character runs by himself; the player only jumps.
 
-- **Choose your character** on the start screen: **חידקי** or **יוצור**. The choice is remembered, and the end screen has a button to switch.
-- **יוצור** is drawn in code from the family's second sketch (`assets/yotzor-drawing.jpg`): an oval head with one big eye, a big smile, a curl of hair and an antenna with a ball, an oval body with two dots and a belly button, and stick arms and legs with round hands and feet. He is light blue with the same ink outline as Hidki. His arms and legs swing as he runs and his antenna bounces; his face stays the same. He uses the same rocket, cape and shield as Hidki.
+- **Choose your character** on the start screen: **חידקי** or **חיייזר**. The choice is remembered, and the end screen has a button to switch.
+- **חיייזר** is drawn in code from the family's second sketch (`assets/yotzor-drawing.jpg`): an oval head with one big eye, a big smile, a curl of hair and an antenna with a ball, an oval body with two dots and a belly button, and stick arms and legs with round hands and feet. He is light blue with the same ink outline as Hidki. His arms and legs swing as he runs and his antenna bounces; his face stays the same. He uses the same rocket, cape and shield as Hidki.
 
 - **Jump:** Space, the up arrow, or a tap on the screen. Hold for a higher jump; press again in the air for a double jump.
 - **Obstacles:** sugar cubes, lollipops, soda cans, donuts and antibiotic capsules.
@@ -40,9 +40,9 @@ A side-scrolling platformer in 5 stages, each about 2–3 minutes long and endin
 - Bosses walk, jump and spit slime. Nets can knock slime out of the air. Viruses fall from above during boss fights so energy doesn't run out.
 - Each stage is generated from a fixed seed, so it is the same every time it is played. Score = viruses × 10 + bacteria × 50 + boss × 1000; the best score is saved in the browser.
 
-## יוצור בחלל (`space.html`)
+## חיייזר בחלל (`space.html`)
 
-A space shooter. יוצור flies with a jet flame under his feet while stars, nebulas and planets drift by.
+A space shooter. חיייזר flies with a jet flame under his feet while stars, nebulas and planets drift by.
 
 - **Controls:** arrows fly in every direction; **Space** shoots red plasma upward (hold for steady fire). On phones, drag a finger anywhere to fly; plasma fires automatically while the finger is down.
 - **Strength** drains all the time. **Chicken** drumsticks float down and refill it; every sixth one is golden and gives double plasma for 8 seconds. If strength runs out he loses a heart.
@@ -60,7 +60,7 @@ Open `index.html` in a browser. No build step and no dependencies (fonts load fr
 - `race.html`, `js/race.js`: the race
 - `journey.html`, `js/journey.js`: the journey (stage list and tuning values are at the top of the file)
 - `js/hidki.js`: Hidki's shape and face (lobe directions and lengths are in `LOBE_DIRS` and `LOBE_LENS`)
-- `space.html`, `js/space.js`: Yotzor in space (tuning values at the top of the file)
-- `js/yotzor.js`: יוצור's shape, colours and running animation (used in the race and in space)
+- `space.html`, `js/space.js`: חיייזר בחלל (tuning values at the top of the file)
+- `js/yotzor.js`: חיייזר's shape, colours and running animation (used in the race and in space)
 - `css/style.css`: styles for all pages
 - `assets/hidki-drawing.webp`, `assets/yotzor-drawing.jpg`: the original drawings

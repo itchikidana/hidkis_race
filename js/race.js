@@ -404,7 +404,7 @@
       h.vy += (h.holding ? -2300 : 900) * dt;
       h.vy = clamp(h.vy, -460, 380);
       h.y += h.vy * dt;
-      const flyTop = FLY_TOP + (character === 'yotzor' ? 60 : 0); // יוצור is taller
+      const flyTop = FLY_TOP + (character === 'yotzor' ? 60 : 0); // חיייזר is taller
       if (h.y < flyTop) { h.y = flyTop; h.vy = Math.max(0, h.vy); }
       h.onGround = h.y >= REST_Y;
       if (h.onGround) { h.y = REST_Y; h.vy = Math.min(0, h.vy); }

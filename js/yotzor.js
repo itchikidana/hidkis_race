@@ -1,4 +1,4 @@
-/* יוצור — the second character, drawn from the family's sketch (assets/yotzor-drawing.jpg):
+/* חיייזר — the second character, drawn from the family's sketch (assets/yotzor-drawing.jpg):
    an oval head with one big eye, a big smile, a curl of hair and an antenna with a ball;
    an oval body with two dots and a belly button; stick arms and legs with round hands and
    feet. His arms and legs swing as he runs and his antenna bounces. His face stays the same.
