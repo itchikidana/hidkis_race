@@ -15,8 +15,13 @@
   const JUMP_V = 960;
   const DJUMP_V = 820;
   const JUMP_CUT = 0.45;       // velocity kept when the jump key is released early
-  const START_SPEED = 340;
-  const SPEED_GAIN = 460;      // speed approaches START_SPEED + SPEED_GAIN
+  const START_SPEED = 330;
+  // Difficulty follows distance: easy at the start, quite hard by HARD_METERS, then keeps
+  // creeping up until MAX_METERS.
+  const HARD_METERS = 1000;
+  const SPEED_AT_HARD = 780;   // speed at 1000 m
+  const MAX_METERS = 2000;
+  const SPEED_MAX = 920;       // speed at 2000 m and beyond
   const MAX_HEARTS = 3;
   const FLY_TIME = 7;          // seconds of rocket-peanut flight
   const FLY_TOP = 110;         // highest Hidki can fly (body centre)
@@ -75,6 +80,14 @@
   const rand = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const lerp = (a, b, t) => a + (b - a) * t;
+  // 0 at the start, 1 at HARD_METERS (eased: gentle first, then climbs quickly).
+  function difficulty() {
+    const d = clamp(dist / PX_PER_METER / HARD_METERS, 0, 1);
+    return d * d * (3 - 2 * d);
+  }
+  // 0 until HARD_METERS, then up to 1 at MAX_METERS.
+  function extraDifficulty() { return clamp((dist / PX_PER_METER - HARD_METERS) / (MAX_METERS - HARD_METERS), 0, 1); }
   function hex(c) { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
   function mix(a, b, t) {
     const A = hex(a), B = hex(b);
@@ -317,18 +330,18 @@
 
   // ---------- Spawning ----------
   const OBSTACLE_TYPES = ['cubes', 'cubes', 'lolli', 'can', 'pill', 'donut'];
-  function spawnObstacle() {
-    const sf = (speed - START_SPEED) / SPEED_GAIN;
-    const type = pick(OBSTACLE_TYPES);
+  function spawnObstacle(atX, lowOnly) {
+    const sf = difficulty();
+    const type = lowOnly ? pick(['pill', 'donut']) : pick(OBSTACLE_TYPES);
     let o;
     switch (type) {
-      case 'cubes': { const n = Math.random() < 0.45 ? 1 : (Math.random() < 0.75 - 0.4 * (1 - sf) ? 2 : 3); const cols = Math.random() < 0.3 ? 2 : 1; o = { type, n: Math.min(n, cols === 2 ? 2 : 3), cols, w: 40 * cols, h: 38 * Math.min(n, cols === 2 ? 2 : 3) }; break; }
+      case 'cubes': { const n = Math.random() < 0.5 - 0.3 * sf ? 1 : (Math.random() < 0.85 - 0.55 * sf ? 2 : 3); const cols = Math.random() < 0.3 ? 2 : 1; o = { type, n: Math.min(n, cols === 2 ? 2 : 3), cols, w: 40 * cols, h: 38 * Math.min(n, cols === 2 ? 2 : 3) }; break; }
       case 'lolli': o = { type, w: 46, h: 108, hue: pick(['#ff6fa8', '#5aa9ff', '#ff9f43']) }; break;
       case 'can': o = { type, w: 40, h: 68, hue: pick(['#ff7a59', '#4cc3ff', '#b47cff']) }; break;
       case 'pill': o = { type, w: 82, h: 34, hue: pick(['#5aa9ff', '#ff6f6f', '#ffc531']) }; break;
       case 'donut': o = { type, w: 64, h: 40 }; break;
     }
-    o.x = W + 40;
+    o.x = atX !== undefined ? atX : W + 40;
     obstacles.push(o);
     // Sometimes reward the jump with an arc of viruses above the obstacle
     if (Math.random() < 0.35) {
@@ -383,7 +396,7 @@
 
     if (playing) {
       elapsed += dt;
-      speed = START_SPEED + SPEED_GAIN * (1 - Math.exp(-elapsed / 80));
+      speed = lerp(START_SPEED, SPEED_AT_HARD, difficulty()) + (SPEED_MAX - SPEED_AT_HARD) * extraDifficulty();
       dist += speed * hero.boost * dt;
     }
     if (state === 'over') {
@@ -446,9 +459,16 @@
 
     // spawning
     if (playing) {
-      const sf = (speed - START_SPEED) / SPEED_GAIN;
+      const sf = difficulty(), xf = extraDifficulty();
       if (h.fly === 0) obstGap -= speed * dt;
-      if (obstGap <= 0) { const o = spawnObstacle(); obstGap = speed * rand(0.95, 1.75 - 0.45 * sf) + o.w + 120; }
+      if (obstGap <= 0) {
+        const o = spawnObstacle();
+        let w = o.w;
+        // from about 400 m, sometimes a second obstacle right behind the first (one long jump clears both)
+        if (sf > 0.3 && Math.random() < 0.15 + 0.25 * sf) { const o2 = spawnObstacle(o.x + o.w + rand(20, 60), true); w = o2.x + o2.w - o.x; }
+        // gaps shrink with distance: roomy at the start, tight by 1000 m (always enough time to land and jump again)
+        obstGap = speed * rand(lerp(1.2, 0.82, sf) - 0.04 * xf, lerp(2.0, 1.15, sf) - 0.1 * xf) + w + lerp(150, 40, sf);
+      }
       virusGap -= speed * dt;
       if (virusGap <= 0) { spawnViruses(); virusGap = h.fly > 0 ? speed * rand(0.9, 1.2) : speed * rand(0.9, 1.9); }
       powerGap -= speed * dt;

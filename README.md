@@ -19,7 +19,8 @@ An endless runner. The character runs by himself; the player only jumps.
   - **Peanut with a rocket:** 7 seconds of flight. Hold to climb, let go to glide. Obstacles bounce off him and viruses fill the sky.
   - **Magic cape:** 10 seconds in outer space. He wears a cape and holds a wand. Jumps are floaty, the wand turns obstacles into stars, and nearby viruses are pulled in.
   - **Yogurt:** a bubble shield that knocks away the next obstacle.
-- **3 hearts**; the game speeds up gradually; areas change every 500 m; the best score is saved in the browser.
+- **Difficulty follows distance:** the start is easy, then speed and the number of obstacles climb quickly. By 1000 m it is quite hard (more than twice the starting speed, tight gaps, taller sugar-cube stacks, and pairs of obstacles cleared with one long jump), and it keeps getting a little harder up to 2000 m. The tuning values (`HARD_METERS`, `SPEED_AT_HARD`, `SPEED_MAX`) are at the top of `js/race.js`.
+- **3 hearts**; areas change every 500 m; the best score is saved in the browser.
 
 ## המסע של חידקי (`journey.html`)
 
