@@ -1,8 +1,7 @@
 /* יוצור — the second character, drawn from the family's sketch (assets/yotzor-drawing.jpg):
    an oval head with one big eye, a big smile, a curl of hair and an antenna with a ball;
-   an oval body with two dots and a belly button; little wings; stick arms and legs with
-   round hands and feet. His arms and legs swing as he runs, his wings flap and his antenna
-   bounces. His face stays the same.
+   an oval body with two dots and a belly button; stick arms and legs with round hands and
+   feet. His arms and legs swing as he runs and his antenna bounces. His face stays the same.
    The origin (0,0) is the middle of his body. Sizes are at scale 1. */
 window.YotzorArt = (() => {
   'use strict';
@@ -10,7 +9,6 @@ window.YotzorArt = (() => {
   const C = {
     ink: '#1f2a5c',            // the pen outline, same as Hidki's
     fill1: '#d9f3ff', fill2: '#8fd3ff', fill3: '#4fa8de',
-    wing: 'rgba(235,242,255,0.85)', wingLine: '#8a94b5',
     blush: 'rgba(255,120,150,0.45)',
   };
   const BODY_RX = 15, BODY_RY = 24;
@@ -43,23 +41,6 @@ window.YotzorArt = (() => {
     ctx.beginPath(); ctx.arc(ex - r * 0.3, ey - r * 0.35, r * 0.35, 0, Math.PI * 2); ctx.fill();
   }
 
-  function wing(ctx, side, flap) {
-    // angular, pencil-like wings behind the shoulders, as in the drawing
-    ctx.save();
-    ctx.translate(side * 8, -16);
-    ctx.rotate(side * (-0.15 + flap));
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(side * 26, -10);
-    ctx.lineTo(side * 34, 18);
-    ctx.lineTo(side * 22, 8);
-    ctx.lineTo(side * 18, 26);
-    ctx.closePath();
-    ctx.fillStyle = C.wing; ctx.fill();
-    ctx.strokeStyle = C.wingLine; ctx.lineWidth = 1.6; ctx.lineJoin = 'round'; ctx.stroke();
-    ctx.restore();
-  }
-
   function fillGrad(ctx, cx, cy, r) {
     const g = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, 2, cx, cy, r * 1.15);
     g.addColorStop(0, C.fill1); g.addColorStop(0.5, C.fill2); g.addColorStop(1, C.fill3);
@@ -71,14 +52,10 @@ window.YotzorArt = (() => {
   function draw(ctx, phase, t, sx = 1, sy = 1) {
     const [legA, legB] = legAngles(phase);
     const armSwing = Math.sin(phase * 1.6) * 0.6;
-    const flap = Math.sin(t * 9) * 0.18;
     const foot = bottom(phase);
 
     ctx.save();
     ctx.translate(0, foot); ctx.scale(sx, sy); ctx.translate(0, -foot);
-
-    wing(ctx, -1, flap);
-    wing(ctx, 1, -flap);
 
     // back arm and leg
     limb(ctx, -SHOULDER.x, SHOULDER.y, -0.55 - armSwing, ARM, HAND_R);

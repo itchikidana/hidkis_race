@@ -10,7 +10,7 @@ Hidki looks the same in both games. He is drawn in code from the family's sketch
 An endless runner. The character runs by himself; the player only jumps.
 
 - **Choose your character** on the start screen: **חידקי** or **יוצור**. The choice is remembered, and the end screen has a button to switch.
-- **יוצור** is drawn in code from the family's second sketch (`assets/yotzor-drawing.jpg`): an oval head with one big eye, a big smile, a curl of hair and an antenna with a ball, an oval body with two dots and a belly button, little wings, and stick arms and legs with round hands and feet. He is light blue with the same ink outline as Hidki. His arms and legs swing as he runs, his wings flap and his antenna bounces; his face stays the same. He uses the same rocket, cape and shield as Hidki.
+- **יוצור** is drawn in code from the family's second sketch (`assets/yotzor-drawing.jpg`): an oval head with one big eye, a big smile, a curl of hair and an antenna with a ball, an oval body with two dots and a belly button, and stick arms and legs with round hands and feet. He is light blue with the same ink outline as Hidki. His arms and legs swing as he runs and his antenna bounces; his face stays the same. He uses the same rocket, cape and shield as Hidki.
 
 - **Jump:** Space, the up arrow, or a tap on the screen. Hold for a higher jump; press again in the air for a double jump.
 - **Obstacles:** sugar cubes, lollipops, soda cans, donuts and antibiotic capsules.
