@@ -274,11 +274,14 @@ body.menu-page { overflow: auto; justify-content: flex-start; padding-block: 24p
 .game-card:focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; }
 .card-race { background: linear-gradient(160deg, #c4f5ec 0%, #ffd36e 100%); }
 .card-journey { background: linear-gradient(160deg, #ffd9e4 0%, #b98bef 100%); }
+.card-space { background: linear-gradient(160deg, #3b2a7a 0%, #120c33 100%); color: #fff; }
+.card-space .card-text { color: rgba(255, 255, 255, 0.82); }
+.card-space .card-tag { background: rgba(255, 255, 255, 0.16); color: #fff; }
 .card-tag { align-self: flex-start; padding: 3px 12px; border-radius: 99px; background: rgba(255, 250, 240, 0.75); font-size: 14px; font-weight: 700; color: var(--ink-soft); }
 .card-title { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 5vw, 38px); line-height: 1.05; }
-.card-text { font-size: 16px; line-height: 1.5; color: #2c4643; }
+.card-text { font-size: 16px; line-height: 1.5; color: #2c4643; margin-bottom: 6px; }
 .card-go {
-  align-self: flex-start; margin-top: 6px;
+  align-self: flex-start; margin-top: auto;
   padding: 0.35em 1.3em 0.4em; border-radius: 99px;
   background: var(--accent); color: #fff;
   font-family: var(--display); font-weight: 700; font-size: 22px;
@@ -335,3 +338,8 @@ body.menu-page { overflow: auto; justify-content: flex-start; padding-block: 24p
 .touch-btn.on { background: rgba(255, 250, 240, 0.9); transform: translateY(2px); }
 .touch-jump { background: rgba(255, 93, 115, 0.65); color: #fff; font-size: clamp(12px, 3.6cqh, 18px); }
 .touch-net { background: rgba(255, 197, 49, 0.7); font-size: clamp(12px, 3.6cqh, 18px); }
+
+/* ---------- Yotzor in space (space.html) ---------- */
+.space { background: #120c33; }
+.space .hud-mid { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.space canvas { touch-action: none; }

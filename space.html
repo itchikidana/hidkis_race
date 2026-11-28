@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>יוצור בחלל</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Varela+Round&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="stage space" id="stage">
+  <canvas id="game" aria-label="יוצור בחלל"></canvas>
+
+  <div class="hud" id="hud" hidden>
+    <div class="hud-stats">
+      <div class="hearts" id="hearts" aria-label="לבבות"></div>
+      <div class="energy" aria-label="כוח">
+        <span class="energy-label">כוח</span>
+        <span class="energy-track"><span class="energy-fill" id="strengthFill"></span></span>
+      </div>
+      <div class="chip"><span class="chip-num" id="score">0</span><span class="chip-unit">נק׳</span></div>
+    </div>
+    <div class="hud-mid">
+      <span class="stage-name wave-name" id="waveName">גל 1</span>
+    </div>
+    <div class="hud-buttons">
+      <a class="icon-btn" href="index.html" aria-label="לתפריט">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 11.5h2.5V20h5v-5h3v5h5v-8.5H21z"/></svg>
+      </a>
+      <button class="icon-btn" id="pauseBtn" type="button" aria-label="הפסקה">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button class="icon-btn" id="muteBtn" type="button" aria-label="השתקה">
+        <svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <section class="panel panel-title" id="titleScreen">
+    <p class="eyebrow">יריות בחלל</p>
+    <h1>יוצור בחלל</h1>
+    <p class="lead">יוצור עף בחלל. חייזרים רעים באים מלמעלה: יורים עליהם פלזמה אדומה, נזהרים שלא ייגעו, ואוכלים עוף כדי לשמור על הכוח.</p>
+    <ul class="keys">
+      <li><b>תעופה</b> חצים לכל הכיוונים</li>
+      <li><b>פלזמה</b> רווח (להחזיק = ירי רצוף)</li>
+      <li><b>עוף</b> ממלא את הכוח. עוף זהב = ירי כפול</li>
+      <li><b>בטלפון</b> גוררים את האצבע, והירי אוטומטי</li>
+    </ul>
+    <div class="btn-row">
+      <button class="btn" id="startBtn" type="button">להמראה!</button>
+      <a class="btn btn-ghost" href="index.html">לתפריט</a>
+    </div>
+    <p class="best" id="bestTitle"></p>
+  </section>
+
+  <section class="panel" id="overScreen" hidden>
+    <p class="eyebrow">סוף המשחק</p>
+    <h2 id="overTitle">החייזרים ניצחו הפעם</h2>
+    <dl class="stats">
+      <div><dt>הגעת לגל</dt><dd id="oWave">1</dd></div>
+      <div><dt>חייזרים</dt><dd id="oAliens">0</dd></div>
+      <div class="total"><dt>ניקוד</dt><dd id="oScore">0</dd></div>
+    </dl>
+    <p class="best" id="bestOver"></p>
+    <div class="btn-row">
+      <button class="btn" id="againBtn" type="button">עוד טיסה</button>
+      <a class="btn btn-ghost" href="index.html">לתפריט</a>
+    </div>
+  </section>
+
+  <section class="panel panel-small" id="pauseScreen" hidden>
+    <h2>הפסקה</h2>
+    <button class="btn" id="resumeBtn" type="button">ממשיכים</button>
+  </section>
+</main>
+<p class="foot">חצים = תעופה · רווח = פלזמה · P = הפסקה<span class="rotate-hint"> · כדאי לסובב את הטלפון לרוחב</span></p>
+<script src="js/yotzor.js"></script>
+<script src="js/space.js"></script>
+</body>
+</html>
